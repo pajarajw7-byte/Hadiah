@@ -1,0 +1,66 @@
+from pathlib import Path
+import base64, mimetypes
+
+img_path = Path("/mnt/data/dd0eae4117ac6547443d5e27cd571f7c.jpg")
+img_bytes = img_path.read_bytes()
+b64 = base64.b64encode(img_bytes).decode("ascii")
+
+html = f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <title>PRANK ORANG 😂</title>
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 22px; color: #fff; font-family: system-ui, Arial, sans-serif;
+      text-align: center; background: radial-gradient(circle at top, #38204d, #101018 65%);
+    }}
+    main {{ width: min(100%, 520px); }}
+    .tag {{ color: #ffcf5a; font-weight: 800; letter-spacing: 3px; font-size: 13px; }}
+    h1 {{ font-size: clamp(30px, 8vw, 48px); margin: 12px 0; }}
+    p {{ color: #d6d3df; line-height: 1.5; }}
+    button {{
+      border: 0; border-radius: 16px; padding: 16px 24px; min-height: 54px;
+      background: linear-gradient(135deg, #ffcf5a, #ff7b54); color: #211323;
+      font-size: 18px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 28px #ff8b5544;
+    }}
+    button:active {{ transform: scale(.98); }}
+    #hasil {{ display: none; margin-top: 24px; animation: muncul .45s ease both; }}
+    #hasil img {{ width: 100%; height: auto; border-radius: 18px; border: 3px solid #ffffff33; box-shadow: 0 14px 40px #0008; }}
+    #hasil h2 {{ color: #ffcf5a; font-size: 30px; margin: 16px 0 4px; }}
+    .kecil {{ font-size: 12px; color: #aaa5b5; margin-top: 24px; }}
+    @keyframes muncul {{ from {{ opacity: 0; transform: translateY(16px) scale(.97); }} to {{ opacity: 1; transform: none; }} }}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">LINK PRANK 😂</div>
+    <h1>EH, ADA SESUATU BUAT KAMU!</h1>
+    <p>Klik tombol di bawah untuk membuka kejutan 👀</p>
+    <button id="buka" type="button">BUKA KEJUTAN 🎁</button>
+    <section id="hasil" aria-live="polite">
+      <img src="data:image/jpeg;base64,{b64}" alt="Foto kejutan prank">
+      <h2>KENA PRANK! 🤣</h2>
+      <p>WKWKWK, cuma bercanda. Jangan marah ya! 😆</p>
+    </section>
+    <div class="kecil">Halaman hiburan saja • Tidak meminta nomor, lokasi, atau data pribadi.</div>
+  </main>
+  <script>
+    document.getElementById('buka').addEventListener('click', function () {{
+      document.getElementById('hasil').style.display = 'block';
+      this.textContent = 'KEJUTANNYA SUDAH DIBUKA 😂';
+      this.disabled = true;
+      this.style.opacity = '.75';
+    }});
+  </script>
+</body>
+</html>
+"""
+out = Path("/mnt/data/prank_orang.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} ({out.stat().st_size:,} bytes)")
